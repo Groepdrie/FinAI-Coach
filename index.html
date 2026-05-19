@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinAI Coach — Financial Coaching for Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-200: #B4B2A9;
+    --gray-400: #888780;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --amber-800: #633806;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAFAF8;
+    color: var(--gray-900);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--teal-600);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gray-900); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--gray-800); font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal-600); }
+
+  .btn-nav {
+    background: var(--teal-600);
+    color: #fff !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    font-size: 0.88rem !important;
+    transition: background 0.2s !important;
+  }
+  .btn-nav:hover { background: var(--teal-800) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, var(--teal-50) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, var(--amber-50) 0%, transparent 60%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-50);
+    color: var(--teal-600);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--teal-100);
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal-400);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    color: var(--gray-900);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--teal-600);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--gray-400);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    line-height: 1.75;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    background: var(--teal-600);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal-800); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gray-800);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--gray-200);
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--teal-400); transform: translateY(-1px); }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: min(480px, 42vw);
+    z-index: 1;
+  }
+
+  /* CHAT CARD */
+  .chat-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(15,110,86,0.1), 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .chat-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-50);
+  }
+
+  .chat-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal-400);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 0.8rem;
+  }
+
+  .chat-name { font-weight: 600; font-size: 0.9rem; color: var(--gray-900); }
+  .chat-status { font-size: 0.75rem; color: var(--teal-400); }
+
+  .chat-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+    max-width: 88%;
+  }
+
+  .bubble-ai {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble-user {
+    background: var(--gray-50);
+    color: var(--gray-800);
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
+  }
+
+  .chat-input-row {
+    display: flex; gap: 8px; align-items: center;
+    margin-top: 1rem;
+    background: var(--gray-50);
+    border-radius: 100px;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border: 1px solid var(--gray-100);
+  }
+
+  .chat-input-fake { flex: 1; font-size: 0.83rem; color: var(--gray-200); }
+
+  .chat-send {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--teal-600);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  .chat-send svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--teal-900);
+    color: var(--teal-100);
+    padding: 1rem 5%;
+    display: flex; align-items: center; justify-content: center; gap: 3rem;
+    flex-wrap: wrap;
+    font-size: 0.83rem; font-weight: 500; letter-spacing: 0.02em;
+  }
+
+  .trust-item { display: flex; align-items: center; gap: 8px; }
+  .trust-icon { font-size: 1.1rem; }
+
+  /* SECTION */
+  section { padding: 6rem 5%; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-400);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+    color: var(--gray-900);
+    margin-bottom: 1.2rem;
+  }
+
+  h2 em { font-style: italic; color: var(--teal-600); }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--gray-400);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* PROBLEM */
+  .problem { background: #fff; }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+
+  .problem-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .stat-card {
+    background: var(--gray-50);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--gray-100);
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--teal-600);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label { font-size: 0.85rem; color: var(--gray-400); line-height: 1.4; }
+
+  .problem-barriers { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+
+  .barrier-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.1rem 1.3rem;
+    background: var(--gray-50);
+    border-radius: 12px;
+    border-left: 3px solid var(--teal-400);
+  }
+
+  .barrier-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .barrier-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; color: var(--gray-900); }
+  .barrier-text { font-size: 0.83rem; color: var(--gray-400); }
+
+  /* FEATURES */
+  .features { background: var(--teal-900); color: #fff; }
+  .features h2 { color: #fff; }
+  .features .section-label { color: var(--teal-100); }
+  .features .section-sub { color: rgba(255,255,255,0.6); }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+
+  .feature-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .feature-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+
+  .feature-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(29,158,117,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: #fff; }
+  .feature-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+  /* HOW IT WORKS */
+  .how { background: #FAFAF8; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; counter-reset: steps; }
+
+  .step { position: relative; padding-top: 1rem; }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--teal-50);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--gray-900); }
+  .step p { font-size: 0.87rem; color: var(--gray-400); line-height: 1.65; }
+
+  /* PRICING */
+  .pricing { background: #fff; }
+
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 900px; }
+
+  .price-card {
+    border: 1.5px solid var(--gray-100);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); }
+
+  .price-card.featured {
+    border-color: var(--teal-400);
+    background: var(--teal-50);
+  }
+
+  .price-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--teal-600);
+    color: #fff;
+    padding: 0.3rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .price-tier { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-bottom: 0.5rem; }
+  .price-amount { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--gray-900); line-height: 1; }
+  .price-amount span { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 400; color: var(--gray-400); }
+  .price-desc { font-size: 0.85rem; color: var(--gray-400); margin: 0.75rem 0 1.5rem; }
+
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; }
+  .price-features li { font-size: 0.87rem; color: var(--gray-800); display: flex; gap: 8px; align-items: flex-start; }
+  .price-features li::before { content: '✓'; color: var(--teal-400); font-weight: 700; flex-shrink: 0; }
+
+  .price-cta {
+    display: block; text-align: center;
+    padding: 0.8rem;
+    border-radius: 100px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .price-cta-outline {
+    border: 1.5px solid var(--gray-200);
+    color: var(--gray-800);
+  }
+  .price-cta-outline:hover { border-color: var(--teal-400); }
+
+  .price-cta-filled { background: var(--teal-600); color: #fff; }
+  .price-cta-filled:hover { background: var(--teal-800); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray-50); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .testimonial-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1px solid var(--gray-100);
+    transition: transform 0.2s;
+  }
+  .testimonial-card:hover { transform: translateY(-3px); }
+
+  .testimonial-stars { color: var(--amber-400); font-size: 0.9rem; margin-bottom: 0.9rem; letter-spacing: 2px; }
+  .testimonial-text { font-size: 0.93rem; color: var(--gray-800); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .testimonial-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--teal-400);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 0.78rem;
+  }
+  .testimonial-name { font-weight: 600; font-size: 0.87rem; color: var(--gray-900); }
+  .testimonial-detail { font-size: 0.78rem; color: var(--gray-400); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--teal-600);
+    color: #fff;
+    text-align: center;
+    padding: 6rem 5%;
+  }
+
+  .cta-section h2 { color: #fff; margin-bottom: 1rem; }
+  .cta-section p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .btn-white {
+    background: #fff;
+    color: var(--teal-600);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  .cta-note { margin-top: 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+  /* FOOTER */
+  footer {
+    background: var(--teal-900);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--teal-100);
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-tagline { font-size: 0.8rem; }
+
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal-100); }
+
+  .footer-legal { font-size: 0.75rem; width: 100%; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 0.5rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 6rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links li:not(:last-child) { display: none; }
+    .problem-stats { grid-template-columns: 1fr 1fr; }
+    .trust-bar { gap: 1.5rem; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge { animation: fadeUp 0.5s ease both; }
+  h1 { animation: fadeUp 0.5s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.5s 0.2s ease both; }
+  .hero-cta { animation: fadeUp 0.5s 0.3s ease both; }
+  .hero-visual { animation: fadeUp 0.6s 0.4s ease both; }
+
+  /* AI DEMO SECTION */
+  .demo { background: #fff; }
+  .demo-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  
+  .demo-chat {
+    background: #FAFAF8;
+    border-radius: 20px;
+    border: 1px solid var(--gray-100);
+    padding: 1.5rem;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  .demo-form { display: flex; flex-direction: column; gap: 1rem; }
+  .demo-form label { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); margin-bottom: 0.2rem; display: block; }
+  
+  .demo-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gray-100);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--gray-900);
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .demo-input:focus { border-color: var(--teal-400); }
+
+  .demo-result {
+    background: var(--teal-50);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-top: 0.5rem;
+    border-left: 3px solid var(--teal-400);
+    display: none;
+  }
+  .demo-result.visible { display: block; animation: fadeUp 0.3s ease; }
+  .demo-result p { font-size: 0.88rem; color: var(--teal-800); line-height: 1.7; }
+
+  @media (max-width: 900px) {
+    .demo-container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>Fin</span>AI Coach</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#demo">Try it</a></li>
+    <li><a href="#pricing" class="btn-nav">Start Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">AI-powered financial coaching</div>
+    <h1>Your personal finance coach, <em>finally affordable</em></h1>
+    <p class="hero-sub">FinAI Coach gives you the personalised financial guidance that was always reserved for the wealthy — budgeting, saving, debt, and confidence — starting free.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-primary">Start for free</a>
+      <a href="#demo" class="btn-secondary">See it in action →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="chat-card">
+      <div class="chat-header">
+        <div class="chat-avatar">FC</div>
+        <div>
+          <div class="chat-name">FinAI Coach</div>
+          <div class="chat-status">● Online and ready</div>
+        </div>
+      </div>
+      <div class="chat-bubble bubble-ai">Hey! I've reviewed your spending this month. You've spent €340 on subscriptions — I found 4 you haven't used in 90+ days. Want me to flag them?</div>
+      <div class="chat-bubble bubble-user">Yes please — and can I still hit my savings goal this month?</div>
+      <div class="chat-bubble bubble-ai">Absolutely. If we cancel those 4 subs (saving ~€58/month), you're back on track. I'll also adjust your emergency fund plan to reflect this. Here's your updated budget — shall I send a reminder next Friday?</div>
+      <div class="chat-input-row">
+        <span class="chat-input-fake">Ask me anything about your money…</span>
+        <div class="chat-send">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🔒</span> GDPR compliant</div>
+  <div class="trust-item"><span class="trust-icon">🚫</span> No data selling, ever</div>
+  <div class="trust-item"><span class="trust-icon">🧠</span> Transparent AI decisions</div>
+  <div class="trust-item"><span class="trust-icon">💶</span> Free tier, no credit card</div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-grid">
+    <div>
+      <div class="section-label">The problem</div>
+      <h2>Good financial advice was <em>never for everyone</em></h2>
+      <p class="section-sub">Traditional financial advisors charge €100–€250 per hour. A significant portion of Europeans are structurally priced out — not because they don't need help, but because they can't afford it.</p>
+      <ul class="problem-barriers">
+        <li class="barrier-item">
+          <span class="barrier-icon">🧠</span>
+          <div>
+            <div class="barrier-title">Behavioural patterns</div>
+            <div class="barrier-text">Impulsive spending, avoidance of bank statements, short-term decision making</div>
+          </div>
+        </li>
+        <li class="barrier-item">
+          <span class="barrier-icon">⛓</span>
+          <div>
+            <div class="barrier-title">Structural disadvantage</div>
+            <div class="barrier-text">Accumulating debt, no savings buffer, exposure to predatory financial products</div>
+          </div>
+        </li>
+        <li class="barrier-item">
+          <span class="barrier-icon">📚</span>
+          <div>
+            <div class="barrier-title">Knowledge gap</div>
+            <div class="barrier-text">Limited financial literacy and unfamiliarity with compound interest, credit scoring</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="problem-stats">
+      <div class="stat-card">
+        <div class="stat-number">€175</div>
+        <div class="stat-label">Average hourly rate of a traditional financial advisor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1 in 3</div>
+        <div class="stat-label">Europeans report persistent financial stress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">€4.99</div>
+        <div class="stat-label">Our premium monthly price — 97% cheaper</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">AI coach availability, no appointment needed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">What we offer</div>
+  <h2>Four tools in one — that used to cost a fortune</h2>
+  <p class="section-sub">We integrate everything a personal financial coach would give you, powered by AI and built for people who've been underserved.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>AI Financial Coach</h3>
+      <p>Daily check-ins, contextual guidance, and motivational support tailored to your financial situation and progress.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Smart Budgeting</h3>
+      <p>Automated expense categorisation, spending insights, and early-warning signals for risky patterns — without the shame.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Savings Goals</h3>
+      <p>Set a financial goal and get a personalised monthly saving plan. Track progress and stay motivated every step.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧩</div>
+      <h3>Debt Planning</h3>
+      <p>Structured debt repayment using snowball and avalanche methods. Clear, actionable steps that fit your budget.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3>Subscription Audit</h3>
+      <p>Find and cancel subscriptions you forgot about. The average user saves €58/month in the first two weeks.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <h3>Financial Education</h3>
+      <p>Bite-sized 2–3 minute lessons on interest, credit scores, emergency funds, and more. Learn as you go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">How it works</div>
+  <h2>From sign-up to <em>financial clarity</em> in minutes</h2>
+  <p class="section-sub">No bank login required. Start immediately, manually enter your situation, and let the AI coach do the rest.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Tell us your situation</h3>
+      <p>Enter your income, regular expenses, and any financial goals. Takes less than 5 minutes, no bank connection needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Get your personalised plan</h3>
+      <p>The AI coach instantly analyses your situation and creates a tailored budget, savings, and debt repayment plan.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Chat with your coach</h3>
+      <p>Ask questions anytime. Your AI coach explains financial concepts in plain language and adjusts your plan as life changes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Build better habits</h3>
+      <p>Weekly check-ins, smart reminders, and progress tracking help you stay on course and celebrate wins along the way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo" id="demo">
+  <div class="section-label">Try the MVP</div>
+  <h2>See your <em>instant financial insight</em></h2>
+  <p class="section-sub">Enter your numbers below and experience how FinAI Coach turns your situation into personalised, actionable advice.</p>
+  <div class="demo-container">
+    <div>
+      <div class="demo-form">
+        <div>
+          <label for="income">Monthly net income (€)</label>
+          <input class="demo-input" type="number" id="income" placeholder="e.g. 2200" min="0">
+        </div>
+        <div>
+          <label for="rent">Rent / housing (€)</label>
+          <input class="demo-input" type="number" id="rent" placeholder="e.g. 800" min="0">
+        </div>
+        <div>
+          <label for="food">Food & groceries (€)</label>
+          <input class="demo-input" type="number" id="food" placeholder="e.g. 300" min="0">
+        </div>
+        <div>
+          <label for="subs">Subscriptions (€)</label>
+          <input class="demo-input" type="number" id="subs" placeholder="e.g. 120" min="0">
+        </div>
+        <div>
+          <label for="other">Other expenses (€)</label>
+          <input class="demo-input" type="number" id="other" placeholder="e.g. 200" min="0">
+        </div>
+        <div>
+          <label for="goal">Monthly savings goal (€)</label>
+          <input class="demo-input" type="number" id="goal" placeholder="e.g. 200" min="0">
+        </div>
+        <button onclick="runDemo()" class="btn-primary" style="border:none;cursor:pointer;font-family:inherit;">Show my financial snapshot →</button>
+      </div>
+      <div class="demo-result" id="demo-result">
+        <p id="demo-output"></p>
+      </div>
+    </div>
+
+    <div class="demo-chat" id="demo-chat">
+      <div style="margin-bottom:1rem;">
+        <div class="chat-header" style="margin-bottom:0.8rem;">
+          <div class="chat-avatar">FC</div>
+          <div>
+            <div class="chat-name">FinAI Coach</div>
+            <div class="chat-status">● Live demo</div>
+          </div>
+        </div>
+        <div class="chat-bubble bubble-ai">Hi! I'm your AI financial coach. Fill in your numbers on the left and I'll give you personalised insights right here.</div>
+      </div>
+      <div id="demo-chat-response" style="display:none;">
+        <div class="chat-bubble bubble-user" id="demo-user-msg"></div>
+        <div class="chat-bubble bubble-ai" id="demo-ai-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2>Fair pricing. <em>No surprises.</em></h2>
+  <p class="section-sub">We never sell your data, never run ads, and never push you towards financial products. Just honest coaching at a price everyone can afford.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">Free</div>
+      <div class="price-amount">€0 <span>/ month</span></div>
+      <div class="price-desc">Everything you need to get started and build the habit.</div>
+      <ul class="price-features">
+        <li>Budgeting & expense tracking</li>
+        <li>Spending insights</li>
+        <li>Savings goal planner</li>
+        <li>Basic financial education</li>
+        <li>Smart bill reminders</li>
+        <li>No credit card needed</li>
+      </ul>
+      <a href="#" class="price-cta price-cta-outline">Get started free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Most popular</div>
+      <div class="price-tier">Premium</div>
+      <div class="price-amount">€4.99 <span>/ month</span></div>
+      <div class="price-desc">Full AI coaching — everything in Free, plus the tools that make the real difference.</div>
+      <ul class="price-features">
+        <li>Everything in Free</li>
+        <li>Personalised AI coaching</li>
+        <li>Debt repayment plans (snowball & avalanche)</li>
+        <li>Subscription audit & cancellation</li>
+        <li>Advanced behavioural insights</li>
+        <li>Contextual financial education</li>
+        <li>Emergency budget planning</li>
+      </ul>
+      <a href="#" class="price-cta price-cta-filled">Start Premium — €4.99/mo</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Annual</div>
+      <div class="price-amount">€49 <span>/ year</span></div>
+      <div class="price-desc">Same as Premium — save 18% by paying yearly.</div>
+      <ul class="price-features">
+        <li>Everything in Premium</li>
+        <li>18% discount vs monthly</li>
+        <li>Priority support</li>
+        <li>Early access to new features</li>
+      </ul>
+      <a href="#" class="price-cta price-cta-outline">Go annual — save 18%</a>
+    </div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.82rem;color:var(--gray-400);">🔒 No hidden fees. No data sold. No third-party product commissions. Ever.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label">What users say</div>
+  <h2>Real people, <em>real results</em></h2>
+  <p class="section-sub">From eliminating debt to building their first emergency fund — here's how FinAI Coach changed how people manage money.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I never thought I'd understand my own finances. FinAI Coach explained everything in plain language — no jargon, no judgement. I've saved €400 in two months."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#1D9E75;">SV</div>
+        <div>
+          <div class="testimonial-name">Sofie van der Berg</div>
+          <div class="testimonial-detail">Nurse, Amsterdam · Premium user</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The subscription audit alone paid for a year of Premium. I had €73/month going to apps I completely forgot about. The coach found them in minutes."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#BA7517;">JK</div>
+        <div>
+          <div class="testimonial-name">Joost Klaassen</div>
+          <div class="testimonial-detail">Freelancer, Rotterdam · Annual user</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"As a student with irregular income, I always felt behind. FinAI Coach helped me build my first emergency fund and start paying off my student debt systematically."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" style="background:#533AB7;">LM</div>
+        <div>
+          <div class="testimonial-name">Lena Müller</div>
+          <div class="testimonial-detail">Graduate student, Groningen · Free user</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Take control of your finances today</h2>
+  <p>Join thousands of people who are building better money habits with personalised AI coaching. Free to start, no credit card required.</p>
+  <a href="#pricing" class="btn-white">Start for free →</a>
+  <div class="cta-note">No credit card · GDPR compliant · Cancel anytime</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">FinAI Coach</div>
+    <div class="footer-tagline">Financial coaching for the people who could never afford one.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Demo</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="footer-legal">
+    FinAI Coach provides educational financial coaching and general guidance. This is not regulated financial advice. For complex financial decisions, please consult a certified financial professional. All data is encrypted end-to-end and GDPR compliant. We do not sell user data or earn commissions from third-party financial products. © 2025 FinAI Coach. All rights reserved.
+  </div>
+</footer>
+
+<script>
+function runDemo() {
+  const income = parseFloat(document.getElementById('income').value) || 0;
+  const rent   = parseFloat(document.getElementById('rent').value) || 0;
+  const food   = parseFloat(document.getElementById('food').value) || 0;
+  const subs   = parseFloat(document.getElementById('subs').value) || 0;
+  const other  = parseFloat(document.getElementById('other').value) || 0;
+  const goal   = parseFloat(document.getElementById('goal').value) || 0;
+
+  if (income === 0) {
+    alert('Please enter your monthly income to get started.');
+    return;
+  }
+
+  const totalExpenses = rent + food + subs + other;
+  const remaining = income - totalExpenses;
+  const canSave = remaining >= goal;
+  const expensePct = Math.round((totalExpenses / income) * 100);
+  const subsPct = Math.round((subs / income) * 100);
+
+  let advice = '';
+  let aiMsg = '';
+
+  if (remaining < 0) {
+    advice = `⚠️ Your expenses (€${totalExpenses.toFixed(0)}) exceed your income (€${income.toFixed(0)}) by €${Math.abs(remaining).toFixed(0)}. This needs immediate attention.`;
+    aiMsg = `I can see you're spending €${Math.abs(remaining).toFixed(0)} more than you earn. This is urgent, but very fixable. Your subscriptions are €${subs.toFixed(0)}/month — let's start there. I'll help you identify which ones you can cut immediately to bring your budget back into balance. Can I show you a plan?`;
+  } else if (!canSave && goal > 0) {
+    advice = `Your income covers expenses, but you can only save €${remaining.toFixed(0)}/month — €${(goal - remaining).toFixed(0)} short of your €${goal.toFixed(0)} goal.`;
+    aiMsg = `Good news: you're not in deficit. But to hit your €${goal.toFixed(0)} savings goal, you need to find €${(goal - remaining).toFixed(0)} more. Your subscriptions (${subsPct}% of income) are a great place to start. I can run a full subscription audit and find savings within minutes.`;
+  } else if (canSave) {
+    advice = `✅ Great position! You have €${remaining.toFixed(0)} left after expenses. You can hit your savings goal and still have €${(remaining - goal).toFixed(0)} buffer.`;
+    aiMsg = `You're in a healthy position with €${remaining.toFixed(0)} available after expenses. ${subsPct > 15 ? `I noticed subscriptions are ${subsPct}% of your income — that's on the high side. We could potentially free up more for investments or an emergency fund.` : `Your spending ratio looks balanced.`} Want me to help you optimise your savings plan further?`;
+  } else {
+    advice = `You have €${remaining.toFixed(0)} remaining after expenses.`;
+    aiMsg = `Here's your financial snapshot. You have €${remaining.toFixed(0)} remaining after expenses each month. Let me help you make the most of it with a personalised savings and coaching plan.`;
+  }
+
+  document.getElementById('demo-result').classList.add('visible');
+  document.getElementById('demo-output').textContent = advice;
+
+  document.getElementById('demo-user-msg').textContent = `I earn €${income.toFixed(0)}/month, spend €${totalExpenses.toFixed(0)} on expenses (including €${subs.toFixed(0)} on subscriptions). My savings goal is €${goal.toFixed(0)}/month.`;
+  document.getElementById('demo-ai-msg').textContent = aiMsg;
+  document.getElementById('demo-chat-response').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
